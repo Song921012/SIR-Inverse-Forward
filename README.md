@@ -1,0 +1,129 @@
+# SIR-Inverse-Forward
+
+This repository contains the numerical code and generated results for the paper
+
+**Learning Transmission Landscapes and Principal Floquet Bundles in Nonautonomous SIS Reaction--Diffusion Models**.
+
+It is a reproducibility repository only. The manuscript LaTeX source, submission files, temporary paper previews, pilot runs, and TIFF exports are intentionally excluded.
+
+## Repository Layout
+
+```text
+SIR-Inverse-Forward/
+├── experiments/                 # Python source code for all numerical experiments
+├── results/                     # Generated numerical data, summaries, and figures
+│   ├── threshold_dynamics/       # Extinction/persistence threshold benchmarks
+│   ├── inverse_reconstruction/   # Cumulative-incidence inverse reconstruction
+│   ├── distributional_uq/        # Distributional threshold-risk experiment
+│   ├── neural_inverse/           # Neural UDE inverse experiment
+│   ├── bundle_pinn/              # Bundle PINN versus classical solver
+│   └── convergence_summary.json  # Grid and burn-in convergence checks
+├── figures/                     # Final vector figures copied from the result folders
+├── requirements.txt
+└── README.md
+```
+
+The `results/` directory contains both machine-readable output (`.json`, `.npz`, `.pt`) and rendered figures (`.pdf`, `.png`). TIFF files are ignored by design.
+
+## Environment
+
+The scripts require Python 3.10 or newer and the packages listed in `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
+
+The neural inverse and bundle PINN scripts use PyTorch. They default to CUDA when available; use `--device cpu` if a GPU is not available.
+
+## Reproducing All Results
+
+From the repository root, run:
+
+```bash
+python -m experiments.run_all
+```
+
+This regenerates the numerical outputs under `results/` and copies the final vector figures into `figures/`.
+
+Individual experiments can also be run separately:
+
+```bash
+python -m experiments.run_threshold_dynamics
+python -m experiments.run_inverse_reconstruction
+python -m experiments.run_distributional_uq
+python -m experiments.run_convergence_checks
+python -m experiments.run_neural_inverse --epochs 250
+python -m experiments.run_bundle_pinn --epochs 1500
+```
+
+The default arguments above reproduce the outputs included in this repository. Output locations can be changed with each script's `--output-dir` option.
+
+## Experiment Summary
+
+### Threshold Dynamics
+
+`experiments/run_threshold_dynamics.py` solves the one-dimensional nonautonomous SIS reaction--diffusion system under homogeneous Neumann boundary conditions and computes the normalized principal Floquet bundle by long positive evolution with repeated mass normalization.
+
+Outputs:
+
+- `results/threshold_dynamics/threshold_summary.json`
+- `results/threshold_dynamics/threshold_extinction.{npz,pdf,png}`
+- `results/threshold_dynamics/threshold_persistence.{npz,pdf,png}`
+- `results/threshold_dynamics/bundle_profiles_extinction.{pdf,png}`
+- `results/threshold_dynamics/bundle_profiles_persistence.{pdf,png}`
+
+### Inverse Reconstruction
+
+`experiments/run_inverse_reconstruction.py` reconstructs a smooth transmission landscape from cumulative infection data using a PDE-constrained least-squares formulation and reports noise robustness.
+
+Outputs:
+
+- `results/inverse_reconstruction/inverse_summary.json`
+- `results/inverse_reconstruction/inverse_reconstruction.{pdf,png}`
+- `results/inverse_reconstruction/inverse_noise_robustness.{pdf,png}`
+
+### Distributional Uncertainty
+
+`experiments/run_distributional_uq.py` propagates a distribution of near-critical transmission landscapes through the principal-bundle threshold map and reports probabilistic invasion risk.
+
+Outputs:
+
+- `results/distributional_uq/distributional_summary.json`
+- `results/distributional_uq/distributional_uq.npz`
+- `results/distributional_uq/distributional_threshold_risk.{pdf,png}`
+- `results/distributional_uq/distributional_landscape.{pdf,png}`
+
+### Neural Inverse
+
+`experiments/run_neural_inverse.py` learns the transmission landscape with a PDE-constrained neural representation and compares the learned threshold with the classical numerical reference.
+
+Outputs:
+
+- `results/neural_inverse/neural_inverse_summary.json`
+- `results/neural_inverse/neural_inverse.npz`
+- `results/neural_inverse/transmission_net.pt`
+- `results/neural_inverse/neural_inverse_comparison.{pdf,png}`
+
+### Bundle PINN
+
+`experiments/run_bundle_pinn.py` reconstructs the principal Floquet bundle with a physics-informed neural representation and compares it with normalized positive evolution.
+
+Outputs:
+
+- `results/bundle_pinn/bundle_pinn_summary.json`
+- `results/bundle_pinn/bundle_pinn.npz`
+- `results/bundle_pinn/bundle_pinn.pt`
+- `results/bundle_pinn/bundle_pinn_comparison.{pdf,png}`
+
+### Convergence Checks
+
+`experiments/run_convergence_checks.py` records grid-refinement and burn-in sensitivity checks in:
+
+- `results/convergence_summary.json`
+
+## Notes
+
+- No external datasets are required. All data are synthetic and generated by the scripts.
+- Random seeds are fixed inside the scripts where stochastic components are used.
+- The repository intentionally excludes the manuscript LaTeX source and submission materials.
+- TIFF files are ignored to keep the GitHub repository lightweight.

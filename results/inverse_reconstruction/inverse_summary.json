@@ -1,0 +1,104 @@
+{
+  "true_coefficients": [
+    0.48,
+    0.08,
+    -0.04,
+    0.06,
+    0.03,
+    0.035
+  ],
+  "true_threshold": 0.09660650778330483,
+  "observation_count": 231,
+  "records": [
+    {
+      "noise_percent": 0.0,
+      "coefficients": [
+        0.48000013761769295,
+        0.07999992329469532,
+        -0.03999943946570692,
+        0.05999999763775547,
+        0.02999898160833934,
+        0.034996254872665215
+      ],
+      "beta_relative_l2": 4.097550775622416e-06,
+      "cumulative_relative_l2": 1.6721546533403927e-06,
+      "learned_threshold": 0.09660642336546177,
+      "threshold_absolute_error": 8.441784306312261e-08,
+      "threshold_sign_correct": true,
+      "optimizer_cost": 1.3725216526972705e-06,
+      "optimizer_evaluations": 7
+    },
+    {
+      "noise_percent": 1.0,
+      "coefficients": [
+        0.47859443672647944,
+        0.07996687622380631,
+        -0.03987433696893612,
+        0.06902326972336498,
+        0.024018451290084616,
+        0.02510174578318085
+      ],
+      "beta_relative_l2": 0.015137123310328064,
+      "cumulative_relative_l2": 0.0044733458557790545,
+      "learned_threshold": 0.09514398840959723,
+      "threshold_absolute_error": 0.001462519373707602,
+      "threshold_sign_correct": true,
+      "optimizer_cost": 0.010147835299281302,
+      "optimizer_evaluations": 7
+    },
+    {
+      "noise_percent": 3.0,
+      "coefficients": [
+        0.48256512364369974,
+        0.08064469314440059,
+        -0.0391969249749811,
+        0.05209113925724229,
+        0.02457530255408119,
+        0.007878847580498536
+      ],
+      "beta_relative_l2": 0.032468139644077305,
+      "cumulative_relative_l2": 0.011628859353680285,
+      "learned_threshold": 0.09802196974034366,
+      "threshold_absolute_error": 0.00141546195703883,
+      "threshold_sign_correct": true,
+      "optimizer_cost": 0.09536984107252121,
+      "optimizer_evaluations": 7
+    },
+    {
+      "noise_percent": 5.0,
+      "coefficients": [
+        0.478186254013636,
+        0.07895149993139051,
+        -0.03844358622954039,
+        0.06938402781018982,
+        0.03444387691907503,
+        0.007413459263556528
+      ],
+      "beta_relative_l2": 0.033226857164237636,
+      "cumulative_relative_l2": 0.012372917362451824,
+      "learned_threshold": 0.09584112675983875,
+      "threshold_absolute_error": 0.0007653810234660857,
+      "threshold_sign_correct": true,
+      "optimizer_cost": 0.3477975864376254,
+      "optimizer_evaluations": 7
+    },
+    {
+      "noise_percent": 8.0,
+      "coefficients": [
+        0.4875535805296066,
+        0.059438731688287345,
+        -0.034691526460870696,
+        0.003139697810627334,
+        0.02310854933834325,
+        0.10453419485478352
+      ],
+      "beta_relative_l2": 0.11681137290537251,
+      "cumulative_relative_l2": 0.04965090241718818,
+      "learned_threshold": 0.09574454912213475,
+      "threshold_absolute_error": 0.0008619586611700869,
+      "threshold_sign_correct": true,
+      "optimizer_cost": 0.7251631266261279,
+      "optimizer_evaluations": 8
+    }
+  ]
+}

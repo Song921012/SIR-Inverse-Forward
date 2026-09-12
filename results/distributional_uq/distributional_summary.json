@@ -1,0 +1,17 @@
+{
+  "true_baseline": 0.39,
+  "reference_threshold": -0.006373112383779809,
+  "noise_percent": 8.0,
+  "observation_count": 20,
+  "posterior_baseline_mean": 0.3870280623265464,
+  "posterior_baseline_sd": 0.023996771604009304,
+  "threshold_mean": -0.009345050057233382,
+  "threshold_sd": 0.023996771604009304,
+  "threshold_95_percent_credible_interval": [
+    -0.06110643340838942,
+    0.03318747789745874
+  ],
+  "invasion_probability": 0.35988462107413516,
+  "extinction_probability": 0.6401153789258649,
+  "effective_particle_count": 56.19472451177113
+}

@@ -1,0 +1,36 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Matplotlib cache created by the scripts
+results/.matplotlib/
+
+# Temporary logs and scratch outputs
+*.log
+*.tmp
+*.bak
+
+# Large raster exports are intentionally not tracked in this repository
+*.tif
+*.tiff
+
+# Keep paper manuscripts and LaTeX build products out of this reproducibility repository
+Paper/
+*.tex
+*.aux
+*.bbl
+*.blg
+*.out
+*.synctex.gz

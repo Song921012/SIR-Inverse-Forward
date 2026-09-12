@@ -1,0 +1,38 @@
+{
+  "grid_refinement": [
+    {
+      "nx": 41,
+      "finite_time_index": 0.2239618981011601
+    },
+    {
+      "nx": 81,
+      "finite_time_index": 0.22396564720453674
+    },
+    {
+      "nx": 121,
+      "finite_time_index": 0.22396634719973657
+    }
+  ],
+  "burn_in_refinement": [
+    {
+      "burn_in": 10.0,
+      "finite_time_index": 0.2238663448698527
+    },
+    {
+      "burn_in": 20.0,
+      "finite_time_index": 0.22394871920964593
+    },
+    {
+      "burn_in": 30.0,
+      "finite_time_index": 0.2239612905006016
+    },
+    {
+      "burn_in": 45.0,
+      "finite_time_index": 0.22396564720453674
+    },
+    {
+      "burn_in": 60.0,
+      "finite_time_index": 0.22396631869787048
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "extinction": {
+    "transmission_level": 0.27,
+    "finite_time_index": -0.11603435279546126,
+    "initial_infected_mass": 0.006954134469631955,
+    "final_infected_mass": 6.263320015532962e-05,
+    "infected_mass_ratio": 0.009006613321735848,
+    "bundle_normalization_max_error": 4.440892098500626e-16
+  },
+  "persistence": {
+    "transmission_level": 0.61,
+    "finite_time_index": 0.22396564720453674,
+    "initial_infected_mass": 0.006954134469631955,
+    "final_infected_mass": 0.1849292652194351,
+    "infected_mass_ratio": 26.592707694538213,
+    "bundle_normalization_max_error": 4.440892098500626e-16
+  }
+}
